@@ -24,6 +24,30 @@
           "value": "对键维数、物理维数和格点数的每个正整数三元组给出准确判据，确定哪些迹像闭包达到期望维数。"
         }
       },
+      "review": {
+        "boundary_cases": "One site gives a grid consisting of the zero tuple and a constant Jacobian. One physical symbol or bond dimension one is allowed. Two sites are included, as are defective triples.",
+        "correspondence": {
+          "conclusion": "For every admitted triple, equality of the closure dimension and the expected bound holds if and only if the finite sum of squared determinants is positive.",
+          "correspondence": "The divisor sum gives the dimension of the fixed subspace, so the determinant size is the expected dimension. The finite grid bounds the search for a nonzero minor by the degree of that minor.",
+          "definitions": "The shared complex matrix tuple gives trace coordinates indexed by words. The quotient by the vanishing ideal measures the image closure, and the fixed subspace of word rotation gives the cyclic tensor space.",
+          "hypotheses": "Bond dimension, physical dimension and the number of sites are independently quantified positive integers. The trace image is formed over the complex numbers. Integer coefficients and integer evaluations occur in the finite test.",
+          "reviewer": "site-review-_D5mL5foXl-SiNVZvZhPNItnOXWUsTlbKYe90jp9jdY",
+          "scope": "The decision criterion takes only the three parameters as inputs and determines membership for every positive triple. The adjacent universal conjecture is a separate claim about this set of triples.",
+          "source_statement": "The first arXiv version asks which parameter triples attain expected dimension in the paragraph immediately after Definition Two dot Twelve. Definition Two dot One specifies all positive triples."
+        },
+        "dependencies": "The equivalence uses the expected-dimension upper bound, the cyclic orbit count, the characteristic-zero generic Jacobian rank theorem, and finite-grid detection of a nonzero polynomial with bounded degree.",
+        "domains": "The parametrization and dimension are over the complex numbers. Word and entry indices are finite sets. The grid coordinates range over integers from zero to the degree bound, and the squared determinants are summed as integers.",
+        "evidence": {
+          "audit_sha256": "b32b5051e1b0973d802ceb0b18773d26aa512bcf3f57dd279622e26ce4749acb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3805ad47df0f3f0023c1d37071f0838081eb6a457da4ca449afb2975dbd59664"
+        },
+        "nonvacuity": "Positive parameters give a nonzero cyclic dimension since the constant word functions are fixed. One site gives independent trace coordinates, so some triples attain the bound. The documented two-site witness gives a defective triple.",
+        "preparer": "site-publication-43fc3045066cff545eb7edc000b94edbb5a09329",
+        "reviewer": "site-review-_D5mL5foXl-SiNVZvZhPNItnOXWUsTlbKYe90jp9jdY",
+        "source_sha256": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40",
+        "target_digest": "390298375995bc62eed6c9df9e33f4879c0ad037ef59c7c59cb36d36cbaa9ad8"
+      },
       "source": {
         "authors": [
           "Adam Czapliński",
@@ -36,7 +60,7 @@
         "revision": "43fc3045066cff545eb7edc000b94edbb5a09329",
         "sha256": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "390298375995bc62eed6c9df9e33f4879c0ad037ef59c7c59cb36d36cbaa9ad8"
     }
   }
