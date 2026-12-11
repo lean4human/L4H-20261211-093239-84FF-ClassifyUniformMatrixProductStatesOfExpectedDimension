@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-093239-84FF-ClassifyUniformMatrixProductStatesOfExpectedDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the positive integer triples $(D,d,N)$ for which uniform matrix product states have expected dimension.\n\nGiven $d$ matrices $M_0,\\ldots,M_{d-1}$ in $\\operatorname{Mat}_D(\\mathbb C)$, the coordinate of the trace map indexed by $w=(i_1,\\ldots,i_N)$ is\n$$T_{D,d,N}(M)_w=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}).$$\nLet $X_{D,d,N}$ be the Zariski closure of the image of this map. Let $\\operatorname{Cyc}^N(\\mathbb C^d)$ be the complex subspace of tensors fixed by cyclic rotation of the $N$ factors. The expected dimension is\n$$r=\\min\\!\\left\\{(d-1)D^2+1,\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.$$\nDetermine exactly when the Krull dimension of $X_{D,d,N}$ is $r$.\n\nFor the Lean target, establish the following explicit arithmetic criterion. Compute $r$ using the cyclic dimension formula\n$\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)=\\frac{1}{N}\\sum_{k\\mid N}\\varphi(k)d^{N/k},$\nwhere $\\varphi$ is Euler’s totient function. Put $m=dD^2$ and $L=r(N-1)$. Treat the $m$ matrix entries as independent indeterminates and form the Jacobian $J$ of the trace coordinates with respect to these entries. At each of the integer points $x\\in\\{0,1,\\ldots,L\\}^m$, sum the squares of the determinants of the $r\\times r$ matrices obtained from all ordered choices of $r$ rows and $r$ columns of $J(x)$. Choices may repeat an index, in which case the determinant is zero. Add these sums over the grid. A triple attains the expected dimension exactly when the resulting integer is positive. The criterion uses all positive triples with a grid bound given directly by the parameters.",
+          "title": "Which Uniform Matrix Product States Have Expected Dimension?",
+          "value": "Give an exact criterion for every positive triple of bond dimension, physical dimension and number of sites. The criterion determines which trace image closures attain the expected dimension."
+        },
+        "zh": {
+          "statement": "确定所有使均匀矩阵乘积态达到期望维数的正整数三元组 $(D,d,N)$。\n\n给定 $d$ 个矩阵 $M_0,\\ldots,M_{d-1}\\in\\operatorname{Mat}_D(\\mathbb C)$，迹映射在词 $w=(i_1,\\ldots,i_N)$ 处的坐标为\n$$T_{D,d,N}(M)_w=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}).$$\n设 $X_{D,d,N}$ 为该映射像的 Zariski 闭包，$\\operatorname{Cyc}^N(\\mathbb C^d)$ 为在 $N$ 个张量因子的循环旋转下不变的复线性子空间。期望维数为\n$$r=\\min\\!\\left\\{(d-1)D^2+1,\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.$$\n要求准确判定 $X_{D,d,N}$ 的 Krull 维数何时等于 $r$。\n\nLean 目标采用如下明确的算术判据。通过循环不变空间的维数公式计算 $r$。\n$\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)=\\frac{1}{N}\\sum_{k\\mid N}\\varphi(k)d^{N/k},$\n其中 $\\varphi$ 是 Euler 函数。令 $m=dD^2$、$L=r(N-1)$。把 $m$ 个矩阵条目视为独立变量，构造迹坐标关于这些变量的 Jacobian 矩阵 $J$。对每个整数格点 $x\\in\\{0,1,\\ldots,L\\}^m$，从 $J(x)$ 中有序选取 $r$ 行、$r$ 列，将所有选取所得 $r\\times r$ 矩阵的行列式平方相加。允许重复选取，此时行列式为零。再对全体格点求和。证明所得整数为正当且仅当该三元组达到期望维数。格点范围直接由参数给出，判据适用于全体正整数三元组。",
+          "title": "哪些参数下均匀矩阵乘积态达到期望维数？",
+          "value": "对键维数、物理维数和格点数的每个正整数三元组给出准确判据，确定哪些迹像闭包达到期望维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Czapliński",
+          "Mateusz Michałek",
+          "Tim Seynnaeve"
+        ],
+        "locator": "Section Two, the paragraph immediately after Definition Two dot Twelve, beginning on printed page six.",
+        "path": "README.md",
+        "prior_credit": "The authors pose the classification question and define the expected dimension. Their remark on the Jacobian criterion reports checks in small cases. Their corollaries on large bond dimension and on generic identifiability give sufficient ranges. The bounded integer grid is the editorial formulation of the classification goal.",
+        "revision": "43fc3045066cff545eb7edc000b94edbb5a09329",
+        "sha256": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40"
+      },
+      "state": "preparing",
+      "target_digest": "390298375995bc62eed6c9df9e33f4879c0ad037ef59c7c59cb36d36cbaa9ad8"
+    }
+  }
 }
