@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb C$. The bond dimension $D$, physical dimension $d$ and number of sites $N$ are arbitrary positive integers. The matrix tuple is shared by all sites, and the trace of the ordered product gives each coordinate.",
+      "id": "positive-complex-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →\n    let Word := Fin N → Fin d\n    let Entry := Fin d × Fin D × Fin D\n    let traceCoordinates : (Fin d → Matrix (Fin D) (Fin D) ℂ) → Word → ℂ :=\n      fun M w => ((List.ofFn fun k => M (w k)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given $d$ matrices $M_0,\\ldots,M_{d-1}$ in $\\operatorname{Mat}_D(\\mathbb C)$, the coordinate of the trace map indexed by $w=(i_1,\\ldots,i_N)$ is\n$$T_{D,d,N}(M)_w=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}).$$",
+      "id": "uniform-trace-coordinates",
+      "lean_fragment": "    let Word := Fin N → Fin d\n    let Entry := Fin d × Fin D × Fin D\n    let traceCoordinates : (Fin d → Matrix (Fin D) (Fin D) ℂ) → Word → ℂ :=\n      fun M w => ((List.ofFn fun k => M (w k)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_{D,d,N}$ be the Zariski closure of the image of this map. Let $\\operatorname{Cyc}^N(\\mathbb C^d)$ be the complex subspace of tensors fixed by cyclic rotation of the $N$ factors. The expected dimension is\n$$r=\\min\\!\\left\\{(d-1)D^2+1,\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.$$\nDetermine exactly when the Krull dimension of $X_{D,d,N}$ is $r$.",
+      "id": "zariski-closure-dimension",
+      "lean_fragment": "    (ringKrullDim (MvPolynomial Word ℂ ⧸\n      MvPolynomial.vanishingIdeal ℂ (Set.range traceCoordinates)) =\n        (expected : WithBot ENat)) ↔ 0 < squareSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_{D,d,N}$ be the Zariski closure of the image of this map. Let $\\operatorname{Cyc}^N(\\mathbb C^d)$ be the complex subspace of tensors fixed by cyclic rotation of the $N$ factors. The expected dimension is\n$$r=\\min\\!\\left\\{(d-1)D^2+1,\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.$$",
+      "id": "cyclic-space-expected-dimension",
+      "lean_fragment": "    let cyclicDimension := Module.finrank ℂ\n      ((LinearMap.funLeft ℂ ℂ (fun w : Word => w ∘ finRotate N)).fixedSubmodule)\n    let expected : ℕ := min ((d - 1) * D ^ 2 + 1) cyclicDimension",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the Lean target, establish the following explicit arithmetic criterion. Compute $r$ using the cyclic dimension formula\n$\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)=\\frac{1}{N}\\sum_{k\\mid N}\\varphi(k)d^{N/k},$",
+      "id": "cyclic-totient-count",
+      "lean_fragment": "    let cyclicCount : ℕ := (Finset.sum (Nat.divisors N) fun k =>\n      Nat.totient k * d ^ (N / k)) / N\n    let minorSize : ℕ := min ((d - 1) * D ^ 2 + 1) cyclicCount",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $m=dD^2$ and $L=r(N-1)$. Treat the $m$ matrix entries as independent indeterminates and form the Jacobian $J$ of the trace coordinates with respect to these entries. At each of the integer points $x\\in\\{0,1,\\ldots,L\\}^m$",
+      "id": "integer-jacobian-grid",
+      "lean_fragment": "    let tracePolynomial : Word → MvPolynomial Entry ℤ :=\n      fun w =>\n        ((List.ofFn fun k =>\n          (Matrix.of (fun a b : Fin D => MvPolynomial.X (w k, a, b)) :\n            Matrix (Fin D) (Fin D) (MvPolynomial Entry ℤ))).prod).trace\n    let cyclicCount : ℕ := (Finset.sum (Nat.divisors N) fun k =>\n      Nat.totient k * d ^ (N / k)) / N\n    let minorSize : ℕ := min ((d - 1) * D ^ 2 + 1) cyclicCount\n    let bound := minorSize * (N - 1)\n    let jacobianEntry : (Entry → Fin (bound + 1)) → Word → Entry → ℤ :=\n      fun x w e => MvPolynomial.eval (fun f : Entry => ((x f).val : ℤ))\n        (MvPolynomial.pderiv e (tracePolynomial w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each of the integer points $x\\in\\{0,1,\\ldots,L\\}^m$, sum the squares of the determinants of the $r\\times r$ matrices obtained from all ordered choices of $r$ rows and $r$ columns of $J(x)$. Choices may repeat an index, in which case the determinant is zero. Add these sums over the grid.",
+      "id": "all-minors-square-sum",
+      "lean_fragment": "    let squareSum : ℤ :=\n      Finset.sum (Finset.univ : Finset (Entry → Fin (bound + 1))) fun x =>\n        Finset.sum (Finset.univ : Finset (Fin minorSize → Word)) fun rows =>\n          Finset.sum (Finset.univ : Finset (Fin minorSize → Entry)) fun cols =>\n            (Matrix.det (Matrix.of fun i j : Fin minorSize =>\n              jacobianEntry x (rows i) (cols j))) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A triple attains the expected dimension exactly when the resulting integer is positive. The criterion uses all positive triples with a grid bound given directly by the parameters.",
+      "id": "classification-both-directions",
+      "lean_fragment": "    (ringKrullDim (MvPolynomial Word ℂ ⧸\n      MvPolynomial.vanishingIdeal ℂ (Set.range traceCoordinates)) =\n        (expected : WithBot ENat)) ↔ 0 < squareSum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-43fc3045066cff545eb7edc000b94edbb5a09329",
+  "reading": {
+    "en": {
+      "contribution": "The finite integer grid gives a test for each positive triple. Evaluating the trace Jacobian and adding squared minors determines whether the trace image closure attains the expected dimension.",
+      "credit": "Adam Czapliński, Mateusz Michałek and Tim Seynnaeve pose the classification after defining expected dimension in the first arXiv version. They give the cyclic dimension count and report small cases checked by the Jacobian criterion. The explicit grid is the submission’s formulation.",
+      "motivation": "Simultaneous conjugation limits the independent matrix parameters, and cyclic symmetry limits the ambient tensor dimension. The question asks when the smaller of these bounds is attained.",
+      "statement": "Classify the positive integer triples $(D,d,N)$ for which uniform matrix product states have expected dimension.\n\nGiven $d$ matrices $M_0,\\ldots,M_{d-1}$ in $\\operatorname{Mat}_D(\\mathbb C)$, the coordinate of the trace map indexed by $w=(i_1,\\ldots,i_N)$ is\n$$T_{D,d,N}(M)_w=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}).$$\nLet $X_{D,d,N}$ be the Zariski closure of the image of this map. Let $\\operatorname{Cyc}^N(\\mathbb C^d)$ be the complex subspace of tensors fixed by cyclic rotation of the $N$ factors. The expected dimension is\n$$r=\\min\\!\\left\\{(d-1)D^2+1,\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.$$\nDetermine exactly when the Krull dimension of $X_{D,d,N}$ is $r$.\n\nFor the Lean target, establish the following explicit arithmetic criterion. Compute $r$ using the cyclic dimension formula\n$\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)=\\frac{1}{N}\\sum_{k\\mid N}\\varphi(k)d^{N/k},$\nwhere $\\varphi$ is Euler’s totient function. Put $m=dD^2$ and $L=r(N-1)$. Treat the $m$ matrix entries as independent indeterminates and form the Jacobian $J$ of the trace coordinates with respect to these entries. At each of the integer points $x\\in\\{0,1,\\ldots,L\\}^m$, sum the squares of the determinants of the $r\\times r$ matrices obtained from all ordered choices of $r$ rows and $r$ columns of $J(x)$. Choices may repeat an index, in which case the determinant is zero. Add these sums over the grid. A triple attains the expected dimension exactly when the resulting integer is positive. The criterion uses all positive triples with a grid bound given directly by the parameters.",
+      "title": "Which Uniform Matrix Product States Have Expected Dimension?"
+    },
+    "zh": {
+      "contribution": "对每个正整数三元组，在由参数确定的有限整数格点上计算迹映射的雅可比矩阵。将相应阶数的子式平方相加，所得整数的正性判定迹像闭包是否达到期望维数。",
+      "credit": "Adam Czapliński、Mateusz Michałek 和 Tim Seynnaeve 在第一版预印本中定义期望维数后提出分类问题，给出循环不变空间的维数公式，并报告以雅可比判据核查的小参数情形。有限整数格点是本题采用的表述。",
+      "motivation": "同时共轭限制独立矩阵参数的数目，循环对称限制张量所在空间的维数。原问题问迹像闭包何时达到这两个上界中的较小者。",
+      "statement": "确定所有使均匀矩阵乘积态达到期望维数的正整数三元组 $(D,d,N)$。\n\n给定 $d$ 个矩阵 $M_0,\\ldots,M_{d-1}\\in\\operatorname{Mat}_D(\\mathbb C)$，迹映射在词 $w=(i_1,\\ldots,i_N)$ 处的坐标为\n$$T_{D,d,N}(M)_w=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}).$$\n设 $X_{D,d,N}$ 为该映射像的 Zariski 闭包，$\\operatorname{Cyc}^N(\\mathbb C^d)$ 为在 $N$ 个张量因子的循环旋转下不变的复线性子空间。期望维数为\n$$r=\\min\\!\\left\\{(d-1)D^2+1,\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.$$\n要求准确判定 $X_{D,d,N}$ 的 Krull 维数何时等于 $r$。\n\nLean 目标采用如下明确的算术判据。通过循环不变空间的维数公式计算 $r$。\n$\\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)=\\frac{1}{N}\\sum_{k\\mid N}\\varphi(k)d^{N/k},$\n其中 $\\varphi$ 是 Euler 函数。令 $m=dD^2$、$L=r(N-1)$。把 $m$ 个矩阵条目视为独立变量，构造迹坐标关于这些变量的 Jacobian 矩阵 $J$。对每个整数格点 $x\\in\\{0,1,\\ldots,L\\}^m$，从 $J(x)$ 中有序选取 $r$ 行、$r$ 列，将所有选取所得 $r\\times r$ 矩阵的行列式平方相加。允许重复选取，此时行列式为零。再对全体格点求和。证明所得整数为正当且仅当该三元组达到期望维数。格点范围直接由参数给出，判据适用于全体正整数三元组。",
+      "title": "哪些参数下均匀矩阵乘积态达到期望维数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-093239-84FF-ClassifyUniformMatrixProductStatesOfExpectedDimension",
+  "review_scope": {
+    "boundary_cases": "One site gives a grid consisting of the zero tuple and a constant Jacobian. One physical symbol or bond dimension one is allowed. Two sites are included, as are defective triples.",
+    "correspondence": {
+      "conclusion": "For every admitted triple, equality of the closure dimension and the expected bound holds if and only if the finite sum of squared determinants is positive.",
+      "correspondence": "The divisor sum gives the dimension of the fixed subspace, so the determinant size is the expected dimension. The finite grid bounds the search for a nonzero minor by the degree of that minor.",
+      "definitions": "The shared complex matrix tuple gives trace coordinates indexed by words. The quotient by the vanishing ideal measures the image closure, and the fixed subspace of word rotation gives the cyclic tensor space.",
+      "hypotheses": "Bond dimension, physical dimension and the number of sites are independently quantified positive integers. The trace image is formed over the complex numbers. Integer coefficients and integer evaluations occur in the finite test.",
+      "reviewer": "site-review-_D5mL5foXl-SiNVZvZhPNItnOXWUsTlbKYe90jp9jdY",
+      "scope": "The decision criterion takes only the three parameters as inputs and determines membership for every positive triple. The adjacent universal conjecture is a separate claim about this set of triples.",
+      "source_statement": "The first arXiv version asks which parameter triples attain expected dimension in the paragraph immediately after Definition Two dot Twelve. Definition Two dot One specifies all positive triples."
+    },
+    "dependencies": "The equivalence uses the expected-dimension upper bound, the cyclic orbit count, the characteristic-zero generic Jacobian rank theorem, and finite-grid detection of a nonzero polynomial with bounded degree.",
+    "domains": "The parametrization and dimension are over the complex numbers. Word and entry indices are finite sets. The grid coordinates range over integers from zero to the degree bound, and the squared determinants are summed as integers.",
+    "nonvacuity": "Positive parameters give a nonzero cyclic dimension since the constant word functions are fixed. One site gives independent trace coordinates, so some triples attain the bound. The documented two-site witness gives a defective triple.",
+    "preparer": "site-publication-43fc3045066cff545eb7edc000b94edbb5a09329",
+    "reviewer": "site-review-_D5mL5foXl-SiNVZvZhPNItnOXWUsTlbKYe90jp9jdY",
+    "source_sha256": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40",
+    "target_digest": "390298375995bc62eed6c9df9e33f4879c0ad037ef59c7c59cb36d36cbaa9ad8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Czapliński",
+      "Mateusz Michałek",
+      "Tim Seynnaeve"
+    ],
+    "locator": "Section Two, the paragraph immediately after Definition Two dot Twelve, beginning on printed page six.",
+    "path": "README.md",
+    "prior_credit": "The authors pose the classification question and define the expected dimension. Their remark on the Jacobian criterion reports checks in small cases. Their corollaries on large bond dimension and on generic identifiability give sufficient ranges. The bounded integer grid is the editorial formulation of the classification goal.",
+    "revision": "43fc3045066cff545eb7edc000b94edbb5a09329",
+    "sha256": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40"
+  },
+  "source_digest": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40",
+  "sources": {
+    "README.md": {
+      "sha256": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →\n    let Word := Fin N → Fin d\n    let Entry := Fin d × Fin D × Fin D\n    let traceCoordinates : (Fin d → Matrix (Fin D) (Fin D) ℂ) → Word → ℂ :=\n      fun M w => ((List.ofFn fun k => M (w k)).prod).trace\n    let cyclicDimension := Module.finrank ℂ\n      ((LinearMap.funLeft ℂ ℂ (fun w : Word => w ∘ finRotate N)).fixedSubmodule)\n    let expected : ℕ := min ((d - 1) * D ^ 2 + 1) cyclicDimension\n    let tracePolynomial : Word → MvPolynomial Entry ℤ :=\n      fun w =>\n        ((List.ofFn fun k =>\n          (Matrix.of (fun a b : Fin D => MvPolynomial.X (w k, a, b)) :\n            Matrix (Fin D) (Fin D) (MvPolynomial Entry ℤ))).prod).trace\n    let cyclicCount : ℕ := (Finset.sum (Nat.divisors N) fun k =>\n      Nat.totient k * d ^ (N / k)) / N\n    let minorSize : ℕ := min ((d - 1) * D ^ 2 + 1) cyclicCount\n    let bound := minorSize * (N - 1)\n    let jacobianEntry : (Entry → Fin (bound + 1)) → Word → Entry → ℤ :=\n      fun x w e => MvPolynomial.eval (fun f : Entry => ((x f).val : ℤ))\n        (MvPolynomial.pderiv e (tracePolynomial w))\n    let squareSum : ℤ :=\n      Finset.sum (Finset.univ : Finset (Entry → Fin (bound + 1))) fun x =>\n        Finset.sum (Finset.univ : Finset (Fin minorSize → Word)) fun rows =>\n          Finset.sum (Finset.univ : Finset (Fin minorSize → Entry)) fun cols =>\n            (Matrix.det (Matrix.of fun i j : Fin minorSize =>\n              jacobianEntry x (rows i) (cols j))) ^ 2\n    (ringKrullDim (MvPolynomial Word ℂ ⧸\n      MvPolynomial.vanishingIdeal ℂ (Set.range traceCoordinates)) =\n        (expected : WithBot ENat)) ↔ 0 < squareSum\n",
+    "state": "preparing",
+    "target_digest": "390298375995bc62eed6c9df9e33f4879c0ad037ef59c7c59cb36d36cbaa9ad8"
+  },
+  "target_id": "proposition"
+}

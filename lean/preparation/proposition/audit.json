@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded as a parameter. One is included separately for each parameter, and two sites are in the allowed range.",
+      "clause": "positive-complex-parameters",
+      "conclusion": "The classification criterion applies to every admitted triple, including all parameter sizes treated separately by the authors.",
+      "definitions": "The parameters count matrix rows and columns, matrix labels, and factors in each tensor word, respectively.",
+      "dependencies": "Definition Two dot One fixes the positive parameters and the ambient tensor space over the complex numbers.",
+      "hypotheses": "The trace-coordinate map takes complex matrices, as in the paper. Positivity places no ordering relation between the three parameters.",
+      "nonvacuity": "For example, one bond dimension, one physical symbol and one site satisfy all three positivity premises.",
+      "quantifiers": "The three natural-number parameters are universally quantified, each guarded by a separate strict positivity premise.",
+      "scope_and_credit": "The parameters and the uniform use of a single complex matrix tuple come from the three authors’ source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one site the formula returns the trace of one matrix. The product still uses site order when the matrices do not commute.",
+      "clause": "uniform-trace-coordinates",
+      "conclusion": "The coordinate map agrees with the coefficients of Equation One in the standard tensor basis.",
+      "definitions": "A word assigns a matrix label to each site. The list product in site order selects one factor from the same tuple at each site and trace returns the coordinate.",
+      "dependencies": "The coordinate identification uses the tensor-product basis and the paper’s ordered trace parameterization.",
+      "hypotheses": "Square matrices all have the bond dimension and all word labels lie in the physical alphabet. The expression imposes no rank or invertibility requirement.",
+      "nonvacuity": "Every positive physical dimension provides a word, and the domain contains the all-zero tuple as well as arbitrary nonzero tuples.",
+      "quantifiers": "At each triple, the map ranges over every tuple of complex square matrices and every word of the given length.",
+      "scope_and_credit": "Definition Two dot One and Equation One supply this map. The source also specifies that the matrix tuple is shared by the sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same definition applies when the image is already closed and when the closure strictly contains the image.",
+      "clause": "zariski-closure-dimension",
+      "conclusion": "The quotient’s Krull dimension is the dimension of the affine image closure that appears in the expected-dimension equality.",
+      "definitions": "The target uses the polynomial ring in all word coordinates modulo the ideal of polynomials vanishing on the image.",
+      "dependencies": "The correspondence uses the affine coordinate ring of a Zariski-closed set and the invariance of its vanishing ideal under closure.",
+      "hypotheses": "Zariski closure preserves the vanishing ideal. The complex field and the full trace image are used before Krull dimension is taken.",
+      "nonvacuity": "The domain contains the zero tuple, so the trace image and its closure are nonempty and the vanishing ideal is proper.",
+      "quantifiers": "For every positive triple the dimension is taken after ranging over the entire complex trace map domain.",
+      "scope_and_credit": "The source discusses constructibility and closure on printed page five. This clause measures geometric dimension of the closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single site makes rotation the identity. A single physical symbol gives one word and a one-dimensional cyclic space.",
+      "clause": "cyclic-space-expected-dimension",
+      "conclusion": "The minimum combines the bound from simultaneous conjugation with the finite dimension of the cyclic fixed subspace.",
+      "definitions": "The fixed submodule is the space of complex word-coordinate functions fixed by precomposition with the one-step rotation.",
+      "dependencies": "The source uses cyclic invariance of trace, Proposition Two dot Ten for the upper bound and Definition Two dot Twelve for the equality.",
+      "hypotheses": "The rotation permutes the sites of a word. Invariance under its generator is equivalent to invariance under all its powers.",
+      "nonvacuity": "Positive physical dimension gives a constant word and the nonzero constant coordinate function is invariant under rotation.",
+      "quantifiers": "The subspace and the expected dimension are defined separately for every positive bond dimension, physical dimension and site count.",
+      "scope_and_credit": "The expected-dimension bound and its two separate entries are due to the original authors and are retained in the frozen equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one site the divisor sum contains only one. For one physical symbol it counts the single word orbit.",
+      "clause": "cyclic-totient-count",
+      "conclusion": "The numerical cyclic count equals the complex fixed-subspace dimension, giving the same minimum on the geometric and arithmetic sides.",
+      "definitions": "The fixed subspace has one degree of freedom per rotation orbit. The rotation orbit count is the totient-weighted divisor sum divided by the number of sites.",
+      "dependencies": "Remark Two dot Eleven gives the orbit count. The divisor-sum interpretation explains the exact natural-number division in Lean.",
+      "hypotheses": "The site count is positive, each summation index divides it, and the full numerator is divisible by it.",
+      "nonvacuity": "There is at least one orbit and the conjugation bound is positive, so the common minimum gives a positive minor size.",
+      "quantifiers": "The arithmetic sum is over the positive divisors of the site count and applies to every positive physical dimension.",
+      "scope_and_credit": "The cyclic count is already in the source. Its use to set the minor size is part of the submitted finite test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one site the degree bound is zero, the only grid point is the zero tuple, and the derivatives are constant.",
+      "clause": "integer-jacobian-grid",
+      "conclusion": "The minor degree is bounded by the product of the minor size and one less than the site count. The grid has one more value per axis than this bound.",
+      "definitions": "The entry type indexes a matrix label and an ordered row and column. Symbolic trace entries are differentiated and then evaluated over the integers.",
+      "dependencies": "This uses formal differentiation of the trace polynomial and finite-grid polynomial interpolation in characteristic zero.",
+      "hypotheses": "Each trace polynomial is homogeneous of the site degree or zero. Each derivative has degree at most one less than the site count.",
+      "nonvacuity": "The finite grid is always nonempty. A nonzero polynomial within the coordinatewise degree bound cannot vanish at every point of this grid.",
+      "quantifiers": "For each positive triple, every matrix entry is a variable and the grid ranges independently over all permitted values for every entry.",
+      "scope_and_credit": "The original authors report small-case Jacobian checks. The fixed integer grid and its explicit bound are the submission’s additions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The grid with a single point still gives valid evaluations. Including repeated tuples introduces only zero summands.",
+      "clause": "all-minors-square-sum",
+      "conclusion": "The sum over the grid is positive precisely when at least one of the selected determinants is nonzero at some grid point.",
+      "definitions": "Rows are indexed by tensor words and columns by matrix entries. Each pair of tuples specifies a square matrix extracted from the evaluated Jacobian.",
+      "dependencies": "The characterization uses the determinant rank test over the complex numbers and nonnegativity of integer squares.",
+      "hypotheses": "Determinants and their squares are integers. Repetition within either tuple gives repeated rows or columns and a zero determinant.",
+      "nonvacuity": "The search is over finite function types, and every ordinary minor occurs among the ordered choices of rows and columns.",
+      "quantifiers": "For every grid point the target sums over all ordered row tuples and all ordered column tuples of the specified size.",
+      "scope_and_credit": "The ordered-minor sum is the submission’s explicit finite test. The paper reports Jacobian computations for small cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One site is covered by the degree-zero grid. The criterion requires zero square sum for the documented two-site defect.",
+      "clause": "classification-both-directions",
+      "conclusion": "Equality requires a nonzero minor of the chosen size, detectable on the grid. A positive sum gives such a minor, so the upper bound forces equality.",
+      "definitions": "The left side compares closure dimension with the expected minimum. The right side uses strict positivity of the finite sum of squared minors.",
+      "dependencies": "Both directions require the geometric upper bound, characteristic-zero generic Jacobian rank, and detection of integral minors on the bounded grid.",
+      "hypotheses": "The two minima agree by the cyclic count. The dimension is bounded by that minimum, and the generic rank comparison is over the complex numbers.",
+      "nonvacuity": "The criterion returns a determinate answer using only finite enumeration from the parameters, for both attaining and defective families.",
+      "quantifiers": "The biconditional lies within the same universal quantifiers and positivity premises on the three parameters.",
+      "scope_and_credit": "The paragraph after Definition Two dot Twelve supplies the question. The neighboring conjecture asks for universal equality and its refutation settles that claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3805ad47df0f3f0023c1d37071f0838081eb6a457da4ca449afb2975dbd59664",
+  "repository": "lean4human/L4H-20261211-093239-84FF-ClassifyUniformMatrixProductStatesOfExpectedDimension",
+  "reviewer_operation": "site-review-_D5mL5foXl-SiNVZvZhPNItnOXWUsTlbKYe90jp9jdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version explicitly asks after Definition Two dot Twelve which parameters attain expected dimension. All positive bond dimensions, physical dimensions and site counts from Definition Two dot One are retained, with the complex trace map, image closure and both entries of the expected bound intact. The arithmetic right side uses the cyclic count from Remark Two dot Eleven and an explicit finite test of the Jacobian rank. The target specifies a decision criterion in both directions for each triple. The paper reports small-case checks and sufficient ranges and separately states the universal conjecture. The fixed counterexample settles the universal conjecture and only one instance of the classification.",
+  "source_digest": "fe7685947a9e6ad7b40ea7fc9728fa942643aab90733c308b345855b32585a40",
+  "target_id": "proposition"
+}
